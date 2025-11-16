@@ -1,0 +1,117 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model AnonimizationRequestModel
+
+@{
+    ViewData["Title"] = "New anonimization";
+}
+<style>
+    #submitBtn {
+        margin-top: 1rem
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-center">New anonimization</h2>
+
+            <form asp-action="Upload" asp-controller="Anonimization" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="uploadName" class="form-label">Anonimization name</label>
+                    <input asp-for="UploadName" class="form-control" placeholder="Anonimization name" />
+                    <span asp-validation-for="UploadName" class="text-danger"></span>
+                </div>
+
+                <div id="drop-area" class="border border-primary rounded p-3 mb-3 text-center"
+                     ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
+                    <p>Drag and drop files here or click to select files</p>
+                    <input asp-for="Files" type="file" id="fileInput" class="form-control" multiple style="display: none;"
+                           accept=".jpg,.jpeg,.png,.gif,.zip,.avif,.webp" />
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileInput').click();">Select files</button>
+                </div>
+
+                <h4 class="mt-4">Files:</h4>
+                <ul id="fileList" class="list-group"></ul>
+
+                <span asp-validation-for="Files" class="text-danger"></span>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary w-100" disabled>Upload</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const allowedExtensions = ['image/jpeg', 'image/png', 'image/gif', 'application/zip', 'image/avif', 'image/webp'];
+    const maxTotalSize = 100 * 1024 * 1024;
+    let totalSize = 0;
+
+    function handleDragOver(event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    function handleDrop(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        handleFiles(event.dataTransfer.files);
+    }
+
+    function handleFiles(files) {
+        const fileList = document.getElementById('fileList');
+        let newTotalSize = totalSize;
+        let sizeExceeded = false;
+
+        Array.from(files).forEach(file => {
+            const isAllowedType = allowedExtensions.includes(file.type) || /\.(jpg|jpeg|png|gif|zip|avif|webp)$/i.test(file.name);
+
+            if (!isAllowedType) {
+                alert(`Plik ${file.name} jest nieprawidłowy. Tylko obrazy i pliki ZIP są dozwolone.`);
+                return;
+            }
+
+            newTotalSize += file.size;
+            if (newTotalSize > maxTotalSize) {
+                sizeExceeded = true;
+                return;
+            }
+
+            const listItem = document.createElement('li');
+            listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+            listItem.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+
+            const removeButton = document.createElement('button');
+            removeButton.className = 'btn btn-danger btn-sm';
+            removeButton.textContent = 'Usuń';
+            removeButton.onclick = () => {
+                listItem.remove();
+                totalSize -= file.size;
+                toggleSubmitButton();
+            };
+
+            listItem.appendChild(removeButton);
+            fileList.appendChild(listItem);
+            totalSize += file.size;
+        });
+
+        if (sizeExceeded) {
+            alert("Łączny rozmiar plików przekracza limit 100 MB. Niektóre pliki nie zostały dodane.");
+        }
+
+        toggleSubmitButton();
+    }
+
+    function toggleSubmitButton() {
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = (totalSize === 0 || totalSize > maxTotalSize);
+    }
+
+    document.getElementById('fileInput').addEventListener('change', (event) => {
+        handleFiles(event.target.files);
+    });
+</script>
+
+<!-- Validation Scripts -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

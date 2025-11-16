@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34309.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FaceAnonimizer.Web", "FaceAnonimizer.Web\FaceAnonimizer.Web.csproj", "{515EF70B-3A80-4BA1-AD0B-D127877E4009}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{515EF70B-3A80-4BA1-AD0B-D127877E4009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{515EF70B-3A80-4BA1-AD0B-D127877E4009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{515EF70B-3A80-4BA1-AD0B-D127877E4009}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{515EF70B-3A80-4BA1-AD0B-D127877E4009}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {239E3310-5CD2-4CAA-A285-C0239E1C122F}
+	EndGlobalSection
+EndGlobal

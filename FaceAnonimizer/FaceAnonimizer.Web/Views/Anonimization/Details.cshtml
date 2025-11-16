@@ -1,0 +1,36 @@
+﻿@model AnonimizationDetailsViewModel
+
+<div class="container mt-4">
+    <h2>Anonimization details: @Model.AnonimizationName</h2>
+    <h3>Files</h3>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>File name</th>
+            <th>Original size (kB)</th>
+            <th>Size after anonimized (kB)</th>
+            <th>Thumbnail</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var file in Model.Files)
+        {
+            <tr>
+                <td>@file.OriginalName</td>
+                <td>@((file.OriginalSize / 1024.0).ToString("0.00"))</td>
+                <td>@(file.AnonymizedSize.HasValue ? (file.AnonymizedSize.Value / 1024.0).ToString("0.00") : " - ")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(file.ThumbnailUrl))
+                    {
+                        <img src="@file.ThumbnailUrl" alt="Miniaturka" width="100" height="100" />
+                    }
+                </td>
+                <td>
+                    <a asp-action="DownloadFile" asp-controller="Anonimization" asp-route-blobName="@file.Id" asp-route-originalName="@file.OriginalName" class="btn btn-primary btn-sm">Pobierz</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Anonimizations";
+}
+
+@model IEnumerable<AnonimizationViewModel>
+
+<div class="container mt-4">
+    <h2>My anonimizations</h2>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Requested on</th>
+            <th>Completed on</th>
+            <th>Status</th>
+            <th>Number of files</th>
+            <th>Total size (kB)</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (item.Status == "Completed")
+                    {
+                        <a asp-action="Details" asp-controller="Anonimization" asp-route-id="@item.Id">
+                            @item.Name
+                        </a>
+                    }
+                    else
+                    {
+                            @item.Name
+                    }
+                </td>
+                <td>@item.DateRequested.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@(item.DateCompleted?.ToString("yyyy-MM-dd HH:mm") ?? string.Empty)</td>
+                <td>@item.Status.ToEnglish()</td>
+                <td>@item.FileCount</td>
+                <td>@item.TotalSizeInKb.ToString("0.00")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
